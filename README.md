@@ -15,7 +15,8 @@ Kreuzung, der zweite Tipp an derselben Stelle setzt den Stein. Bei Vier in einer
 arbeiten die Tasten 1 bis 7 genauso.
 
 Alle Spiele hier: zu zweit an einem Gerät mit Namen und Punktestand, oder gegen den
-Computer in drei Stärken. Der Beginn wechselt nach jeder Runde. Deutsch und Englisch.
+Computer in drei Stärken. Wer verliert, beginnt die nächste Runde, denn der erste Zug ist ein Vorteil. Nach einem
+Unentschieden beginnt, wer zuletzt verloren hat (vor der ersten Niederlage wechselt der Beginn). Deutsch und Englisch.
 Gobang hat hinter dem Zahnrad ein Brett, das mitwächst: Ein Stein auf einer der beiden
 äußeren Linien bringt an dieser Seite drei neue Linien, bis höchstens 25 × 25.
 
@@ -27,6 +28,9 @@ Start mit 3, 5, 7, zufällig oder eigenen Anzahlen, und ob das letzte Stück gew
 
 Ein Link kann den Start festlegen: `https://kuelshammer.github.io/spiele/letztes-stueck/?start=19,12,5,31`.
 Viele Stücke (mehr als 40, mehr als 12 je Sorte oder mehr als 6 Sorten) erscheinen als Zahlen.
+
+Wer verliert, bekommt in der nächsten Runde den besseren Platz. Das ist fast immer der erste Zug,
+bei Startzahlen wie 4, 4 aber der zweite.
 
 ## L-Spiel
 
@@ -48,6 +52,7 @@ Statische Seiten ohne Build-Schritt.
 
 - `shared/engine.js`: Regeln und Computergegner für Vier in einer Reihe und Gobang
 - `shared/app.js`, `shared/style.css`: Oberfläche
+- `shared/next.js`: wer die nächste Runde beginnt
 - `letztes-stueck/logic.js`, `letztes-stueck/app.js`: Das letzte Stück
 - `l-spiel/logic.js`, `l-spiel/app.js`: L-Spiel
 - Neues Spiel in die Übersicht: eine Karte in `index.html` ergänzen

@@ -1,4 +1,5 @@
 import { START, maskOf, cellsOf, isL, movesL, after, computerMove } from './logic.js';
+import { nextFirst } from '../shared/next.js';
 
 const T = {
   de: {
@@ -60,7 +61,7 @@ function round() {
   g.drawn = false;
   clearMove(); cfg.game = g; save(); draw(); scrollTo(0, 0); computer();
 }
-function next() { g.first = 3 - g.first; round(); }
+function next() { g.first = nextFirst(g.first, g.points, g.drawn ? 0 : 3 - turn()); round(); }
 function tap(i) {
   if (!canPlay()) return;
   const bit = 1 << i;

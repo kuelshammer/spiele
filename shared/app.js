@@ -1,4 +1,5 @@
 import { Board, computerMove, grow } from './engine.js';
+import { nextFirst } from './next.js';
 
 const GAME = document.body.dataset.game;
 const T = {
@@ -139,7 +140,7 @@ function round() {
   board = new Board(GAME); ghost = -1; note = ''; g.moves = [];
   cfg.game = g; save(); draw(); scrollTo(0, 0); computer();
 }
-function next() { g.first = 3 - g.first; round(); } // the other player begins
+function next() { g.first = nextFirst(g.first, g.points, board.winner); round(); }
 function undo() {
   clearTimeout(timer);
   const back = () => { if (board.winner) g.points[board.winner - 1]--; g.moves.pop(); build(); };

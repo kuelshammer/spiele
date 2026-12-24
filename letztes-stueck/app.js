@@ -1,4 +1,4 @@
-import { parseStart, fitsFigures, randomStart, computerMove, mixedLayout, rowLayout, WIDTH } from './logic.js';
+import { parseStart, fitsFigures, randomStart, bestMove, computerMove, mixedLayout, rowLayout, WIDTH } from './logic.js';
 
 const FIGURES = [ // one per heap
   { color: ['#dd7a62', '#b8452f', '#7f2a19'], path: 'M50 9 94 88H6Z' },
@@ -76,14 +76,16 @@ function start() {
   g = { mode: cfg.mode, level: cfg.level, setup: { view, begin, own, last }, names: [...cfg.names], points: [0, 0], first: 1 };
   round();
 }
-function round() {
+function round(loser = 0) {
   g.start = firstHeaps(g.setup);
+  // The loser gets the better place: first if the first player can force a win, else second.
+  if (loser) g.first = bestMove(g.start, g.setup.last === 'losesRule') ? loser : 3 - loser;
   g.view = fitsFigures(g.start) ? g.setup.view : 'numbers';
   g.layout = g.view === 'mixed' ? mixedLayout(g.start) : g.view === 'rows' ? rowLayout(g.start) : null;
   g.log = []; sel = null; note = '';
   cfg.game = g; save(); build(); draw(); scrollTo(0, 0); computer();
 }
-function next() { g.first = 3 - g.first; round(); } // the other player begins
+function next() { round(3 - winner()); }
 function tapItem(id) {
   if (!canPlay()) return;
   const { h } = g.layout.items[id];
