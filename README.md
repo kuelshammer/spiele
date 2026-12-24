@@ -8,8 +8,9 @@
 - [Vier in einer Reihe](https://kuelshammer.github.io/spiele/vier/)
 - [Gobang](https://kuelshammer.github.io/spiele/gobang/) (Gomoku, 15 × 15, fünf oder mehr gewinnen)
 
-Vier in einer Reihe ist für interaktive Tafeln gemacht: Der erste Tipp wählt die Spalte, der
-zweite Tipp in derselben Spalte wirft den Stein ein. Die Tasten 1 bis 7 arbeiten genauso.
+Beide Brettspiele sind für interaktive Tafeln gemacht: Der erste Tipp wählt die Spalte oder
+Kreuzung, der zweite Tipp an derselben Stelle setzt den Stein. Bei Vier in einer Reihe
+arbeiten die Tasten 1 bis 7 genauso.
 
 Beide Brettspiele: zu zweit an einem Gerät mit Namen und Punktestand, oder gegen den
 Computer in drei Stärken. Der Beginn wechselt nach jeder Runde. Deutsch und Englisch.

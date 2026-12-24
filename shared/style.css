@@ -52,7 +52,7 @@ input{width:100%;min-height:44px;border:2px solid var(--ink);border-radius:12px;
 [data-game=gobang] .cell.last::after{content:"";position:absolute;inset:38%;border-radius:50%;background:#e2321f}
 [data-game=gobang] .cell.won::before{box-shadow:0 0 0 3px #e2321f}
 [data-game=gobang] .cell:focus-visible::after{content:"";position:absolute;inset:0}
-@media(hover:hover){[data-game=gobang] .t1 .cell:not(.p1,.p2):hover::before{background:var(--p1);opacity:.45}[data-game=gobang] .t2 .cell:not(.p1,.p2):hover::before{background:var(--p2);opacity:.6}}
+[data-game=gobang] .cell:is(.g1,.g2)::before{opacity:.75;box-shadow:0 0 0 3px #0b7a6b,0 0 0 7px #fffdf6b0}
 /* overview */
 #hub{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px;padding-block:14px}
 .card{display:grid;gap:8px;align-content:start;text-decoration:none;background:var(--field);border-radius:24px;padding:14px 14px 22px;box-shadow:0 8px 0 #0003;transition:transform .15s}

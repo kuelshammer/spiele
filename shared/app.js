@@ -4,7 +4,7 @@ const GAME = document.body.dataset.game;
 const T = {
   de: {
     vier: { title: 'Vier in einer Reihe', intro: 'Werft abwechselnd Steine ein: Spalte antippen, dann noch einmal tippen (oder Tasten 1 bis 7). Wer zuerst vier in einer Reihe hat, gewinnt: waagrecht, senkrecht oder diagonal.', colors: ['Gelb', 'Rot'] },
-    gobang: { title: 'Gobang', intro: 'Setzt abwechselnd Steine auf die Kreuzungen. Wer zuerst fünf in einer Reihe hat, gewinnt: waagrecht, senkrecht oder diagonal.', colors: ['Schwarz', 'Weiß'] },
+    gobang: { title: 'Gobang', intro: 'Setzt abwechselnd Steine auf die Kreuzungen: antippen, dann zum Setzen noch einmal tippen. Wer zuerst fünf in einer Reihe hat, gewinnt: waagrecht, senkrecht oder diagonal.', colors: ['Schwarz', 'Weiß'] },
     other: 'English', all: 'Alle Spiele', two: 'Zu zweit', computer: 'Gegen den Computer', level: 'Computer', easy: 'Leicht', medium: 'Mittel', hard: 'Schwer',
     start: 'Neues Spiel', resume: 'Spiel fortsetzen', next: 'Nächste Runde', undo: 'Zug zurück', quit: 'Zum Menü', you: 'Du', pc: 'Computer',
     turn: (n) => `${n} ist am Zug.`, yours: 'Du bist am Zug.', think: 'Der Computer überlegt …', wins: (n) => `${n} gewinnt!`, youWin: 'Du gewinnst!', draw: 'Unentschieden!', again: 'Zum Setzen noch einmal tippen.', column: (n) => `Spalte ${n} gewählt. Zum Einwerfen noch einmal tippen.`, full: 'Diese Spalte ist voll.',
@@ -13,7 +13,7 @@ const T = {
   },
   en: {
     vier: { title: 'Four in a Row', intro: 'Take turns to drop discs: tap a column, then tap it again (or use keys 1 to 7). The first to get four in a row wins: across, down or diagonal.', colors: ['Yellow', 'Red'] },
-    gobang: { title: 'Gobang', intro: 'Take turns to put stones on the crossings. The first to get five in a row wins: across, down or diagonal.', colors: ['Black', 'White'] },
+    gobang: { title: 'Gobang', intro: 'Take turns to put stones on the crossings: tap one, then tap it again to place the stone. The first to get five in a row wins: across, down or diagonal.', colors: ['Black', 'White'] },
     other: 'Deutsch', all: 'All games', two: 'Two players', computer: 'Against the computer', level: 'Computer', easy: 'Easy', medium: 'Medium', hard: 'Hard',
     start: 'New game', resume: 'Continue game', next: 'Next round', undo: 'Undo', quit: 'Menu', you: 'You', pc: 'Computer',
     turn: (n) => `${n} to move.`, yours: 'Your move.', think: 'The computer is thinking …', wins: (n) => `${n} wins!`, youWin: 'You win!', draw: 'A draw!', again: 'Tap again to place the stone.', column: (n) => `Column ${n} selected. Tap again to drop the disc.`, full: 'This column is full.',
@@ -63,24 +63,23 @@ function drawBoard(fresh = -1) {
     b.setAttribute('aria-label', t().cell(Math.floor(i / cols) + 1, (i % cols) + 1, p ? colors()[p - 1] : t().empty));
   });
 }
-function tap(i, sure) {
+function tap(i) {
   if (!g || over() || pcTurn()) return;
   const to = board.target(i);
   if (to < 0) {
     if (board.drop) { ghost = -1; note = t().full; draw(); }
     return;
   }
-  // Two steps against wrong touches: the first tap shows the stone, the second one places it.
-  // Always for columns (whiteboard), else only where the crossings are small (phone).
-  const twoSteps = board.drop || (!sure && cells[0].offsetWidth < 32);
-  if (twoSteps && ghost !== to) {
+  // Two steps against wrong touches on a whiteboard or phone:
+  // the first tap shows the stone, the second one places it.
+  if (ghost !== to) {
     ghost = to;
     note = board.drop ? t().column((i % cols) + 1) : t().again;
     return draw();
   }
   move(to);
 }
-$('board').addEventListener('click', (e) => { const i = cells.indexOf(e.target); if (i >= 0) tap(i, e.detail === 0); });
+$('board').addEventListener('click', (e) => { const i = cells.indexOf(e.target); if (i >= 0) tap(i); });
 $('board').addEventListener('keydown', (e) => {
   const i = cells.indexOf(e.target), c = i % cols;
   const to = { ArrowLeft: c ? i - 1 : i, ArrowRight: c < cols - 1 ? i + 1 : i, ArrowUp: i - cols, ArrowDown: i + cols }[e.key];
