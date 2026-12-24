@@ -6,8 +6,9 @@ export const GAMES = {
 const WIN = 1e7;
 
 export class Board {
-  constructor(game) {
-    Object.assign(this, GAMES[game]);
+  constructor(game, size = {}) { // size: { cols, rows } other than the usual ones
+    Object.assign(this, GAMES[game], size, { game });
+    this.top = this.left = 0; // lines added by grow() above and to the left
     const { cols, rows, k } = this;
     this.size = cols * rows;
     this.cells = new Int8Array(this.size); // 0 empty, 1 or 2 player
@@ -95,6 +96,23 @@ export class Board {
     }
     return list.sort((a, b) => b.gain - a.gain);
   }
+}
+
+// Growing board: a stone on one of the two outer lines adds GROW lines on that side, up to
+// LIMIT lines in each direction. Returns the bigger board, or the same one.
+const GROW = 3;
+export const LIMIT = 25;
+export function grow(board) {
+  const { cols, rows } = board, last = board.moves.at(-1);
+  const r = Math.floor(last / cols), c = last % cols;
+  const more = (near, now) => (near ? Math.min(GROW, LIMIT - now) : 0);
+  const top = more(r < 2, rows), bottom = more(r > rows - 3, rows);
+  const left = more(c < 2, cols), right = more(c > cols - 3, cols);
+  if (!(top + bottom + left + right)) return board;
+  const next = new Board(board.game, { cols: cols + left + right, rows: rows + top + bottom });
+  next.top = board.top + top; next.left = board.left + left;
+  for (const i of board.moves) next.place((Math.floor(i / cols) + top) * next.cols + (i % cols) + left, board.cells[i]);
+  return next;
 }
 
 // Moves that matter: win at once, else stop a win, else the best few.

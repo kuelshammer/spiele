@@ -1,4 +1,4 @@
-import { Board, computerMove } from './engine.js';
+import { Board, computerMove, grow } from './engine.js';
 
 const GAME = document.body.dataset.game;
 const T = {
@@ -8,6 +8,8 @@ const T = {
     other: 'English', all: 'Alle Spiele', two: 'Zu zweit', computer: 'Gegen den Computer', level: 'Computer', easy: 'Leicht', medium: 'Mittel', hard: 'Schwer',
     start: 'Neues Spiel', resume: 'Spiel fortsetzen', next: 'Nächste Runde', undo: 'Zug zurück', quit: 'Zum Menü', you: 'Du', pc: 'Computer',
     turn: (n) => `${n} ist am Zug.`, yours: 'Du bist am Zug.', think: 'Der Computer überlegt …', wins: (n) => `${n} gewinnt!`, youWin: 'Du gewinnst!', draw: 'Unentschieden!', again: 'Zum Setzen noch einmal tippen.', column: (n) => `Spalte ${n} gewählt. Zum Einwerfen noch einmal tippen.`, full: 'Diese Spalte ist voll.',
+    settings: 'Einstellungen', boardSize: 'Brett', fixed: '15 × 15', growing: 'Wächst mit', done: 'Fertig', changed: 'Eingestellt: Das Brett wächst mit.',
+    info: { fixed: 'Das normale Brett mit festem Rand.', growing: 'Liegt ein Stein nahe am Rand, kommen dort neue Linien dazu, bis höchstens 25 × 25.' },
     name: (c) => `Name für ${c}`, board: 'Spielbrett', cell: (r, c, s) => `Reihe ${r}, Spalte ${c}: ${s}`, empty: 'frei',
     privacy: 'Keine Werbung, kein Tracking. Namen und Punkte bleiben auf diesem Gerät.', source: 'Quellcode',
   },
@@ -17,6 +19,8 @@ const T = {
     other: 'Deutsch', all: 'All games', two: 'Two players', computer: 'Against the computer', level: 'Computer', easy: 'Easy', medium: 'Medium', hard: 'Hard',
     start: 'New game', resume: 'Continue game', next: 'Next round', undo: 'Undo', quit: 'Menu', you: 'You', pc: 'Computer',
     turn: (n) => `${n} to move.`, yours: 'Your move.', think: 'The computer is thinking …', wins: (n) => `${n} wins!`, youWin: 'You win!', draw: 'A draw!', again: 'Tap again to place the stone.', column: (n) => `Column ${n} selected. Tap again to drop the disc.`, full: 'This column is full.',
+    settings: 'Settings', boardSize: 'Board', fixed: '15 × 15', growing: 'Growing', done: 'Done', changed: 'Settings: the board grows.',
+    info: { fixed: 'The normal board with a fixed edge.', growing: 'A stone near the edge adds new lines on that side, up to 25 × 25.' },
     name: (c) => `Name for ${c}`, board: 'Board', cell: (r, c, s) => `Row ${r}, column ${c}: ${s}`, empty: 'free',
     privacy: 'No ads, no tracking. Names and scores stay on this device.', source: 'Source code',
   },
@@ -26,11 +30,13 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const KEY = 'spiele-' + GAME;
 const cfg = { lang: navigator.language?.startsWith('de') ? 'de' : 'en', mode: 'two', level: 'easy', names: ['', ''], game: null };
 try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY))); } catch { /* storage blocked or damaged: use defaults */ }
+cfg.board = 'fixed'; // every page load starts with the normal game
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch { /* play on without saving */ } };
 
-// g: { mode, level, names, points, first, moves }. Player 1 always has the first colour;
+// g: { mode, level, board, names, points, first, moves }. moves: [row, column] counted from the
+// top left corner of the board at the start, so negative after it has grown up or left. Player 1 always has the first colour;
 // `first` says who begins the round. In computer mode player 2 is the computer.
-let g = null, board = new Board(GAME), ghost = -1, note = '', timer = 0;
+let g = null, board = new Board(GAME), ghost = -1, note = '', timer = 0, settingsOpen = false;
 const t = () => T[cfg.lang];
 const colors = () => t()[GAME].colors;
 const turn = () => (board.turnCount % 2 ? 3 - g.first : g.first);
@@ -39,20 +45,31 @@ const pcTurn = () => g.mode === 'computer' && turn() === 2 && !over();
 const name = (p) => (g.mode === 'computer' ? [t().you, t().pc][p - 1] : g.names[p - 1].trim() || colors()[p - 1]);
 
 /* ---------- board ---------- */
-const { cols, rows, size } = board;
-$('board').style.setProperty('--cols', cols);
-const cells = Array.from({ length: size }, (_, i) => {
-  const b = el('button', { type: 'button', tabIndex: i ? -1 : 0 }), r = Math.floor(i / cols), c = i % cols;
+let cols = 0, rows = 0, cells = [];
+function drawGrid() { // new buttons when the size of the board has changed
+  if (board.cols === cols && board.rows === rows) return;
+  const focused = cells.includes(document.activeElement);
+  ({ cols, rows } = board);
+  $('board').style.setProperty('--cols', cols);
+  if (!board.drop) $('board').style.setProperty('--ratio', cols / rows);
+  cells = Array.from({ length: board.size }, (_, i) => makeCell(i));
+  $('board').replaceChildren(...cells);
+  const at = focused ? board.moves.at(-1) ?? 0 : 0;
+  cells[at].tabIndex = 0;
+  if (focused) cells[at].focus({ preventScroll: true });
+}
+function makeCell(i) {
+  const b = el('button', { type: 'button', tabIndex: -1 }), r = Math.floor(i / cols), c = i % cols;
   if (GAME === 'gobang') { // the lines end at the outer crossings
     if (c === 0 || c === cols - 1) { b.style.setProperty('--bw', '50%'); b.style.setProperty('--x', c ? '0%' : '100%'); }
     if (r === 0 || r === rows - 1) { b.style.setProperty('--bh', '50%'); b.style.setProperty('--y', r ? '0%' : '100%'); }
   }
   b.style.setProperty('--fall', r + 1);
-  $('board').append(b);
   return b;
-});
-const star = (i) => GAME === 'gobang' && [3, 7, 11].includes(i % cols) && [3, 7, 11].includes(Math.floor(i / cols));
+}
+const star = (i) => GAME === 'gobang' && [3, 7, 11].includes((i % cols) - board.left) && [3, 7, 11].includes(Math.floor(i / cols) - board.top);
 function drawBoard(fresh = -1) {
+  drawGrid();
   const active = g && !over() && !pcTurn(), won = board.winningCells(), last = board.moves.at(-1);
   $('board').className = active ? 't' + turn() : 'idle';
   $('board').setAttribute('aria-label', t().board);
@@ -96,18 +113,26 @@ function move(i) {
   board.place(i, turn());
   ghost = -1; note = '';
   if (board.winner) g.points[board.winner - 1]++;
-  g.moves = [...board.moves];
+  g.moves.push([Math.floor(i / cols) - board.top, (i % cols) - board.left]);
+  if (g.board === 'growing' && !board.winner) board = grow(board);
   cfg.game = g; save();
   draw(i);
   if (over()) $('next').focus({ preventScroll: true });
   computer();
+}
+function build() { // the board from the list of moves, with every growth step
+  board = new Board(GAME);
+  for (const [r, c] of g.moves) {
+    board.place((r + board.top) * board.cols + c + board.left, turn());
+    if (g.board === 'growing' && !board.winner) board = grow(board);
+  }
 }
 function computer() {
   clearTimeout(timer);
   if (pcTurn()) timer = setTimeout(() => move(computerMove(board, 2, g.level)), 550); // lets the last stone land first
 }
 function start() {
-  g = { mode: cfg.mode, level: cfg.level, names: [...cfg.names], points: [0, 0], first: 1, moves: [] };
+  g = { mode: cfg.mode, level: cfg.level, board: cfg.board, names: [...cfg.names], points: [0, 0], first: 1, moves: [] };
   round();
 }
 function round() {
@@ -117,19 +142,22 @@ function round() {
 function next() { g.first = 3 - g.first; round(); } // the other player begins
 function undo() {
   clearTimeout(timer);
-  const back = () => { if (board.winner) g.points[board.winner - 1]--; board.undo(); };
+  const back = () => { if (board.winner) g.points[board.winner - 1]--; g.moves.pop(); build(); };
   back();
   if (pcTurn() && board.turnCount) back(); // take back the computer's answer and your own move
-  ghost = -1; note = ''; g.moves = [...board.moves]; save(); draw(); computer();
+  ghost = -1; note = ''; save(); draw(); computer();
 }
 function resume() {
-  g = cfg.game; board = new Board(GAME); ghost = -1; note = '';
-  for (const i of g.moves) board.place(i, turn());
+  g = cfg.game; ghost = -1; note = '';
+  cfg.board = g.board ??= 'fixed';
+  // older versions saved cell numbers
+  g.moves = g.moves.map((m) => (typeof m === 'number' ? [Math.floor(m / board.cols), m % board.cols] : m));
+  build();
   draw(); scrollTo(0, 0); computer();
 }
 function menu() {
   clearTimeout(timer);
-  g = null; board = new Board(GAME); ghost = -1;
+  g = null; board = new Board(GAME); ghost = -1; settingsOpen = false;
   draw();
 }
 
@@ -152,6 +180,10 @@ function drawMenu() {
     f.setAttribute('aria-label', t().name(colors()[i]));
   });
   $('resume').hidden = !cfg.game;
+  if (!$('gear')) return; // only Gobang has settings
+  seg('boards', 'board', ['fixed', 'growing']);
+  $('boardInfo').textContent = t().info[cfg.board];
+  $('changed').hidden = cfg.board === 'fixed';
 }
 function drawPlay() {
   $('scores').replaceChildren(...[1, 2].map((p) => {
@@ -170,7 +202,11 @@ function draw(fresh) {
   document.title = t()[GAME].title;
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t()[e.dataset.t] ?? t()[GAME][e.dataset.t];
   $('lang').textContent = t().other; $('lang').lang = cfg.lang === 'de' ? 'en' : 'de';
-  $('menu').hidden = !!g; $('play').hidden = !g;
+  $('menu').hidden = !!g || settingsOpen; $('play').hidden = !g;
+  if ($('gear')) {
+    $('settings').hidden = !!g || !settingsOpen; $('gear').hidden = !!g;
+    $('gear').setAttribute('aria-label', t().settings); $('gear').setAttribute('aria-expanded', settingsOpen);
+  }
   document.body.classList.toggle('playing', !!g);
   if (g) drawPlay(); else drawMenu();
   drawBoard(fresh);
@@ -178,5 +214,6 @@ function draw(fresh) {
 $('menu').onsubmit = (e) => { e.preventDefault(); start(); };
 [0, 1].forEach((i) => { $('name' + i).oninput = (e) => { cfg.names[i] = e.target.value; save(); }; });
 $('lang').onclick = () => { cfg.lang = cfg.lang === 'de' ? 'en' : 'de'; note = ''; ghost = -1; save(); draw(); };
+if ($('gear')) $('gear').onclick = $('done').onclick = () => { settingsOpen = !settingsOpen; draw(); scrollTo(0, 0); $('gear').focus(); };
 $('resume').onclick = resume; $('next').onclick = next; $('undo').onclick = undo; $('quit').onclick = menu;
 draw();

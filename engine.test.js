@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Board, computerMove } from './shared/engine.js';
+import { Board, computerMove, grow, LIMIT } from './shared/engine.js';
 
 const play = (b, moves) => { moves.forEach((m, n) => { const i = b.target(m); assert.ok(i >= 0); b.place(i, (n % 2) + 1); }); return b; };
 const seeded = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
@@ -85,3 +85,36 @@ for (const game of ['vier', 'gobang'])
       assert.ok(won >= 10, `${level} won ${won} of 12`);
     }
   });
+test('growing board: adds lines at the near side only and keeps all stones in place', () => {
+  let b = new Board('gobang');
+  b.place(112, 1);
+  assert.equal(grow(b), b);
+  b.place(2 * 15 + 2, 2); // third line: no growth
+  assert.equal(grow(b), b);
+  b.place(1 * 15 + 7, 1); // second line from the top
+  const g = grow(b);
+  assert.deepEqual([g.cols, g.rows, g.top, g.left], [15, 18, 3, 0]);
+  b.moves.forEach((i, n) => {
+    const j = g.moves[n];
+    assert.deepEqual([Math.floor(j / g.cols) - g.top, (j % g.cols) - g.left, g.cells[j]], [Math.floor(i / 15), i % 15, b.cells[i]]);
+  });
+  g.place(g.size - 1, 2); // corner: grows down and right
+  const h = grow(g);
+  assert.deepEqual([h.cols, h.rows, h.top, h.left], [18, 21, 3, 0]);
+});
+test('growing board: stops at the limit; wins and the computer work on every size', () => {
+  const rng = seeded(3);
+  for (let n = 0; n < 8; n++) {
+    let b = new Board('gobang');
+    while (!b.winner && b.turnCount < 160) {
+      const p = (b.turnCount % 2) + 1, free = [...b.cells.keys()].filter((i) => !b.cells[i]);
+      const i = n % 2 && p === 2 ? computerMove(b, 2, 'medium') : free[Math.floor(rng() * free.length)];
+      assert.equal(b.target(i), i);
+      b.place(i, p);
+      b = grow(b);
+      assert.ok(b.cols <= LIMIT && b.rows <= LIMIT);
+      assert.equal(b.winner, slowWinner(b));
+    }
+    if (n % 2) assert.equal(b.winner, 2); else assert.equal(b.cols * b.rows, LIMIT * LIMIT);
+  }
+});

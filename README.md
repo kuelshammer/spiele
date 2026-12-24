@@ -14,6 +14,9 @@ arbeiten die Tasten 1 bis 7 genauso.
 
 Beide Brettspiele: zu zweit an einem Gerät mit Namen und Punktestand, oder gegen den
 Computer in drei Stärken. Der Beginn wechselt nach jeder Runde. Deutsch und Englisch.
+Gobang hat hinter dem Zahnrad ein Brett, das mitwächst: Ein Stein auf einer der beiden
+äußeren Linien bringt an dieser Seite drei neue Linien, bis höchstens 25 × 25.
+
 Kein Tracking, keine externen Dateien.
 
 ## Entwicklung
