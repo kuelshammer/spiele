@@ -1,0 +1,18 @@
+[data-game=last]{--art:url(../shared/aquarelle/moor.webp);--p1:radial-gradient(circle at 30% 20%,#b07ba4,#8a4f7d 60%,#6b3a60);--on1:#fff;--p2:radial-gradient(circle at 30% 20%,#efd08a,#dcae52 60%,#c4933a);--on2:#2d1f05}
+#stage{--w:min(calc((100dvh - 175px)*1.25),58vw,1100px);width:max(var(--w),300px);display:grid;gap:26px}
+#field{position:relative;background:var(--grain),radial-gradient(60% 50% at 12% 8%,#dfe7ee,#0000),radial-gradient(60% 50% at 92% 95%,#f0dfbd,#0000),#fbf8f1;color:var(--ink);border-radius:14px;aspect-ratio:1.25;box-shadow:0 0 0 3px var(--sand),0 10px 30px #151a2166;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.item{position:absolute;background:none;aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:12%;translate:-50% -50%;rotate:var(--a);transition:scale .15s,opacity .25s}
+.item svg{display:block;width:100%;overflow:visible}.item path{stroke:var(--edge);stroke-width:5;stroke-linejoin:round;paint-order:stroke}
+.item.sel{scale:1.14;z-index:1}.item.sel path{stroke:#151a21;stroke-width:15}
+.item.gone{scale:.2;opacity:0;visibility:hidden;transition:scale .3s,opacity .3s,visibility 0s .3s}
+.item:disabled{opacity:0}.idle>*{cursor:default}
+#field.numbers{aspect-ratio:auto;min-height:calc(var(--w)*.5);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(27%,190px),1fr));gap:clamp(10px,2vw,22px);padding:clamp(12px,2.4vw,28px)}
+.number{border:3px solid var(--slate);border-radius:12px;background:radial-gradient(90% 90% at 25% 15%,#fff,#eef1f3 60%,#d8e0e8);display:grid;grid-template-rows:1.4em auto 1.4em;place-items:center;padding:6px;min-height:120px;font-variant-numeric:tabular-nums}
+.number b{font-size:clamp(44px,7vw,110px);line-height:1}.number s{font-size:22px;opacity:.7}
+.number.sel{background:radial-gradient(90% 90% at 25% 15%,#f8e6b8,#e9c678 70%,#d6a94c);box-shadow:0 0 0 4px var(--ink)}
+#adjust{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+#adjust button{width:68px;height:68px;font-size:36px;line-height:1;padding:0;background:var(--white)}
+#slider{padding:0;border:0;background:none;height:56px;accent-color:var(--deep)}
+#adjust{background:var(--sheet);border:3px solid transparent;border-radius:14px;padding:8px 12px}
+#ownBox{display:grid;gap:4px;margin-top:12px;max-width:380px}#beginInfo{margin-top:8px}
+@media(max-width:760px){#stage{width:100%;order:-1}#stage{--w:100%}#field.numbers{min-height:0}}

@@ -7,15 +7,25 @@
 - [Trio-Rechnen](https://kuelshammer.github.io/triogame/) (eigenes Repo: [triogame](https://github.com/kuelshammer/triogame))
 - [Vier in einer Reihe](https://kuelshammer.github.io/spiele/vier/)
 - [Gobang](https://kuelshammer.github.io/spiele/gobang/) (Gomoku, 15 × 15, fünf oder mehr gewinnen)
+- [Das letzte Stück](https://kuelshammer.github.io/spiele/letztes-stueck/) (Start mit 3, 5, 7)
 
 Beide Brettspiele sind für interaktive Tafeln gemacht: Der erste Tipp wählt die Spalte oder
 Kreuzung, der zweite Tipp an derselben Stelle setzt den Stein. Bei Vier in einer Reihe
 arbeiten die Tasten 1 bis 7 genauso.
 
-Beide Brettspiele: zu zweit an einem Gerät mit Namen und Punktestand, oder gegen den
+Alle drei: zu zweit an einem Gerät mit Namen und Punktestand, oder gegen den
 Computer in drei Stärken. Der Beginn wechselt nach jeder Runde. Deutsch und Englisch.
 Gobang hat hinter dem Zahnrad ein Brett, das mitwächst: Ein Stein auf einer der beiden
 äußeren Linien bringt an dieser Seite drei neue Linien, bis höchstens 25 × 25.
+
+## Das letzte Stück
+
+Stücke antippen, dann „Wegnehmen“ (oder Entf-Taste). Es lassen sich nur Stücke einer Sorte
+zusammen wählen. Hinter dem Zahnrad: Anordnung durcheinander, in Reihen oder als Zahlen,
+Start mit 3, 5, 7, zufällig oder eigenen Anzahlen, und ob das letzte Stück gewinnt oder verliert.
+
+Ein Link kann den Start festlegen: `https://kuelshammer.github.io/spiele/letztes-stueck/?start=19,12,5,31`.
+Viele Stücke (mehr als 40, mehr als 12 je Sorte oder mehr als 6 Sorten) erscheinen als Zahlen.
 
 Kein Tracking, keine externen Dateien.
 
@@ -26,6 +36,13 @@ Statische Seiten ohne Build-Schritt.
     python3 -m http.server   # lokal starten
     npm test                 # Regeln und Computergegner testen
 
-- `shared/engine.js`: Regeln und Computergegner für beide Spiele
+- `shared/engine.js`: Regeln und Computergegner für Vier in einer Reihe und Gobang
 - `shared/app.js`, `shared/style.css`: Oberfläche
+- `letztes-stueck/logic.js`, `letztes-stueck/app.js`: Das letzte Stück
 - Neues Spiel in die Übersicht: eine Karte in `index.html` ergänzen
+
+## Gestaltung
+
+Farben und Bilder stammen aus dem Omarchy-Theme
+[Aquarelle](https://github.com/itscallssh/omarchy-aquarelle-theme) von Saman Shirdel (MIT-Lizenz,
+Text im Ordner `aquarelle`). Die Bilder sind verkleinert.
