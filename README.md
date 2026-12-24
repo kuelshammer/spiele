@@ -43,6 +43,6 @@ Statische Seiten ohne Build-Schritt.
 
 ## Gestaltung
 
-Farben und Bilder stammen aus dem Omarchy-Theme
+Die Farben und das Bild der Übersicht stammen aus dem Omarchy-Theme
 [Aquarelle](https://github.com/itscallssh/omarchy-aquarelle-theme) von Saman Shirdel (MIT-Lizenz,
-Text im Ordner `aquarelle`). Die Bilder sind verkleinert.
+Text in `shared/aquarelle`). Die Spiele selbst haben einen ruhigen Hintergrund ohne Bild.

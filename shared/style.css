@@ -1,4 +1,5 @@
-/* Look: colours and paintings of the Omarchy theme "Aquarelle" by Saman Shirdel (MIT, see LICENSE next to the paintings).
+/* Look: colours and paintings of the Omarchy theme "Aquarelle" by Saman Shirdel (MIT, see aquarelle/LICENSE). Only the overview shows a painting;
+   the games have a calm background, so that nothing distracts from the board.
    Ink on cold-press paper, slate and ochre washes. Light on every device, like the theme. */
 :root{color-scheme:light;--paper:#f1ece2;--white:#fbf8f1;--sand:#ddd5c6;--ink:#2d3440;--black:#151a21;--slate:#48668b;--mist:#8aa6c8;--ochre:#c9a15a;--umber:#8a6416;
 --red:#a8432f;--blue:#3f6491;--green:#4f6b3a;--good:#2f6f73;--deep:#3d5877;--ondeep:#fff;
@@ -8,7 +9,7 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);background:#d8dade;overflow-x:clip;
 font:17px/1.45 "Segoe UI",Roboto,"Noto Sans","Liberation Sans",system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--art) 50% 100%/cover}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--art)}
 header,main,footer{width:100%;padding-inline:max(16px,3vw,calc(50vw - 750px))}
 header,nav{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;flex-wrap:wrap}
 header{padding-block:10px;margin-bottom:18px;background:var(--grain),#f1ece2e6;border-bottom:3px solid;border-image:linear-gradient(90deg,var(--slate),var(--mist),var(--ochre),var(--umber)) 1}
@@ -32,9 +33,9 @@ input{width:100%;min-height:44px;border:2px solid var(--ink);border-radius:9px;p
 .info{font-size:15px}
 #gear{display:grid;place-items:center;width:44px;padding:0;opacity:.65}#gear:is(:hover,:focus-visible,[aria-expanded=true]){opacity:1}
 /* paint: light where the brush was wet, darker at the edge where the pigment dried */
-[data-game=hub]{--art:url(aquarelle/lake.webp)}
-[data-game=vier]{--art:url(aquarelle/fjord.webp);--p1:radial-gradient(circle at 36% 30%,#f3d48c,#dfae4c 48%,#d09a35 80%,#a97617);--p2:radial-gradient(circle at 36% 30%,#d98068,#bb4f39 48%,#a8432f 80%,#7d2c1c);--on1:#2d1f05;--on2:#fff}
-[data-game=gobang]{--art:url(aquarelle/estuary.webp);--p1:radial-gradient(circle at 36% 30%,#5d6878,#2d3440 50%,#151a21);--p2:radial-gradient(circle at 36% 30%,#fff,#fbf8f1 55%,#d9d1c2 88%,#a79d8a);--on1:#fff;--on2:#151a21}
+[data-game=hub]{--art:url(aquarelle/lake.webp) 50% 100%/cover}
+[data-game=vier]{--art:radial-gradient(70% 60% at 0 0,#cfd3e2,#0000),radial-gradient(70% 60% at 100% 100%,#ecd9cd,#0000),#e9e3d7;--p1:radial-gradient(circle at 36% 30%,#f3d48c,#dfae4c 48%,#d09a35 80%,#a97617);--p2:radial-gradient(circle at 36% 30%,#d98068,#bb4f39 48%,#a8432f 80%,#7d2c1c);--on1:#2d1f05;--on2:#fff}
+[data-game=gobang]{--art:radial-gradient(70% 60% at 0 0,#d3dad9,#0000),radial-gradient(70% 60% at 100% 100%,#ecdcb9,#0000),#e9e3d7;--p1:radial-gradient(circle at 36% 30%,#5d6878,#2d3440 50%,#151a21);--p2:radial-gradient(circle at 36% 30%,#fff,#fbf8f1 55%,#d9d1c2 88%,#a79d8a);--on1:#fff;--on2:#151a21}
 #names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 /* play */
 #scores{display:grid;grid-template-columns:1fr 1fr;gap:16px}
