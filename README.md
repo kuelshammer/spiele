@@ -8,12 +8,13 @@
 - [Vier in einer Reihe](https://kuelshammer.github.io/spiele/vier/)
 - [Gobang](https://kuelshammer.github.io/spiele/gobang/) (Gomoku, 15 × 15, fünf oder mehr gewinnen)
 - [Das letzte Stück](https://kuelshammer.github.io/spiele/letztes-stueck/) (Start mit 3, 5, 7)
+- [L-Spiel](https://kuelshammer.github.io/spiele/l-spiel/) (nach Edward de Bono)
 
 Beide Brettspiele sind für interaktive Tafeln gemacht: Der erste Tipp wählt die Spalte oder
 Kreuzung, der zweite Tipp an derselben Stelle setzt den Stein. Bei Vier in einer Reihe
 arbeiten die Tasten 1 bis 7 genauso.
 
-Alle drei: zu zweit an einem Gerät mit Namen und Punktestand, oder gegen den
+Alle Spiele hier: zu zweit an einem Gerät mit Namen und Punktestand, oder gegen den
 Computer in drei Stärken. Der Beginn wechselt nach jeder Runde. Deutsch und Englisch.
 Gobang hat hinter dem Zahnrad ein Brett, das mitwächst: Ein Stein auf einer der beiden
 äußeren Linien bringt an dieser Seite drei neue Linien, bis höchstens 25 × 25.
@@ -27,6 +28,15 @@ Start mit 3, 5, 7, zufällig oder eigenen Anzahlen, und ob das letzte Stück gew
 Ein Link kann den Start festlegen: `https://kuelshammer.github.io/spiele/letztes-stueck/?start=19,12,5,31`.
 Viele Stücke (mehr als 40, mehr als 12 je Sorte oder mehr als 6 Sorten) erscheinen als Zahlen.
 
+## L-Spiel
+
+4 × 4 Felder, jede Seite hat ein L, dazu zwei neutrale runde Steine. Ein Zug: das eigene L auf
+andere Felder legen (Drehen und Umdrehen erlaubt), danach nach Wunsch einen runden Stein
+versetzen. Wer das L nicht bewegen kann, verliert.
+
+Das Spiel ist komplett durchgerechnet (18 368 Stellungen, in etwa einer Sekunde im Browser).
+Die Stufe „Schwer“ spielt damit fehlerfrei. Aus der Startstellung kann niemand den Sieg erzwingen.
+
 Kein Tracking, keine externen Dateien.
 
 ## Entwicklung
@@ -39,6 +49,7 @@ Statische Seiten ohne Build-Schritt.
 - `shared/engine.js`: Regeln und Computergegner für Vier in einer Reihe und Gobang
 - `shared/app.js`, `shared/style.css`: Oberfläche
 - `letztes-stueck/logic.js`, `letztes-stueck/app.js`: Das letzte Stück
+- `l-spiel/logic.js`, `l-spiel/app.js`: L-Spiel
 - Neues Spiel in die Übersicht: eine Karte in `index.html` ergänzen
 
 ## Gestaltung

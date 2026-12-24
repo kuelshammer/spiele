@@ -1,0 +1,15 @@
+[data-game=l]{--art:radial-gradient(70% 60% at 0 0,#d6d3df,#0000),radial-gradient(70% 60% at 100% 100%,#ecdcc0,#0000),#e9e3d7;--p1:#b8452f;--p2:#3f6fa8;--on1:#fff;--on2:#fff}
+[data-game=l] #board{--ratio:1;--cols:4;gap:0;padding:2.2%;border-radius:16px;touch-action:none;background:var(--grain),radial-gradient(80% 70% at 15% 10%,#a9a08c,#0000),#8c8270;box-shadow:0 9px 0 #655c4c,0 20px 30px #151a2159}
+[data-game=l] .cell{background:radial-gradient(95% 95% at 28% 18%,#fff,#fbf8f1 45%,#ece3d0) content-box;padding:2.5%}
+[data-game=l] .cell::before{border-radius:0;background:none;--i:9%;--r:22%;inset:var(--it,var(--i)) var(--ir,var(--i)) var(--ib,var(--i)) var(--il,var(--i));border-radius:var(--r)}
+.cell.jt{--it:-1px}.cell.jb{--ib:-1px}.cell.jl{--il:-1px}.cell.jr{--ir:-1px}
+[data-game=l] .cell.jt::before{border-top-left-radius:0;border-top-right-radius:0}[data-game=l] .cell.jb::before{border-bottom-left-radius:0;border-bottom-right-radius:0}
+[data-game=l] .cell.jl::before{border-top-left-radius:0;border-bottom-left-radius:0}[data-game=l] .cell.jr::before{border-top-right-radius:0;border-bottom-right-radius:0}
+[data-game=l] .cell.p1::before{background:var(--p1)}[data-game=l] .cell.p2::before{background:var(--p2)}
+[data-game=l] .cell.old::before{opacity:.28}
+[data-game=l] .cell.chosen::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#fffc}
+[data-game=l] .cell.stone::before{inset:17%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#5d6878,#2d3440 50%,#151a21);box-shadow:1px 5px 7px #0006;transition:scale .15s}
+[data-game=l] .cell.up::before{scale:1.18;box-shadow:0 0 0 6px #e9c678,1px 9px 12px #0007}
+[data-game=l] .cell.fresh::before{box-shadow:0 0 0 5px #e9c678}
+[data-game=l] .cell.goal::before{inset:36%;border-radius:50%;background:#2d344055}
+[data-game=l] .cell:focus-visible::after{content:"";position:absolute;inset:3%}
