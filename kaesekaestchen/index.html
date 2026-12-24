@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Käsekästchen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Käsekästchen (Dots and Boxes): Striche ziehen und Kästchen sammeln. Zu zweit oder gegen den Computer, direkt im Browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-game="kaese">
+<header>
+  <h1 data-t="title">Käsekästchen</h1>
+  <nav><a href="../" data-t="all"></a><button id="gear" class="quiet" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5.500" stroke-width="3"/><circle cx="12" cy="12" r="9" stroke-width="3" stroke-dasharray="3.530 3.530"/></svg></button><button id="lang" class="quiet" type="button">English</button></nav>
+</header>
+<main>
+  <section id="side">
+    <form id="menu">
+      <p data-t="intro"></p>
+      <div class="seg" id="modes"></div>
+      <div id="names"><input id="name0" maxlength="20" autocomplete="off"><input id="name1" maxlength="20" autocomplete="off"></div>
+      <fieldset id="levelBox"><legend data-t="level"></legend><div class="seg" id="levels"></div></fieldset>
+      <p id="changed" class="info"></p>
+      <div class="row"><button class="main" id="start" data-t="start"></button><button type="button" id="resume" data-t="resume"></button></div>
+    </form>
+    <div id="settings" hidden>
+      <h2 data-t="settings"></h2>
+      <fieldset><legend data-t="boardSize"></legend><div class="seg" id="boards"></div></fieldset>
+      <div class="row"><button class="main" type="button" id="done" data-t="done"></button></div>
+    </div>
+    <div id="play" hidden>
+      <div id="scores"></div>
+      <p id="msg" role="status" aria-live="polite"></p>
+      <div class="row" id="actions">
+        <button class="main" type="button" id="next" data-t="next"></button>
+        <button type="button" id="undo" data-t="undo"></button>
+        <button type="button" class="quiet" id="quit" data-t="quit"></button>
+      </div>
+    </div>
+  </section>
+  <div id="board"></div>
+</main>
+<footer><p><span data-t="privacy"></span> <a href="https://github.com/kuelshammer/spiele" data-t="source"></a></p></footer>
+<noscript>Dieses Spiel braucht JavaScript. / This game needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

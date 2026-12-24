@@ -9,8 +9,9 @@
 - [Gobang](https://kuelshammer.github.io/spiele/gobang/) (Gomoku, 15 × 15, fünf oder mehr gewinnen)
 - [Das letzte Stück](https://kuelshammer.github.io/spiele/letztes-stueck/) (Start mit 3, 5, 7)
 - [L-Spiel](https://kuelshammer.github.io/spiele/l-spiel/) (nach Edward de Bono)
+- [Käsekästchen](https://kuelshammer.github.io/spiele/kaesekaestchen/) (Dots and Boxes, 5 × 5 Kästchen)
 
-Beide Brettspiele sind für interaktive Tafeln gemacht: Der erste Tipp wählt die Spalte oder
+Vier in einer Reihe und Gobang sind für interaktive Tafeln gemacht: Der erste Tipp wählt die Spalte oder
 Kreuzung, der zweite Tipp an derselben Stelle setzt den Stein. Bei Vier in einer Reihe
 arbeiten die Tasten 1 bis 7 genauso.
 
@@ -41,6 +42,16 @@ versetzen. Wer das L nicht bewegen kann, verliert.
 Das Spiel ist komplett durchgerechnet (18 368 Stellungen, in etwa einer Sekunde im Browser).
 Die Stufe „Schwer“ spielt damit fehlerfrei. Aus der Startstellung kann niemand den Sieg erzwingen.
 
+## Käsekästchen
+
+Strich antippen, noch einmal tippen zum Zeichnen. Wer ein Kästchen schließt, zeichnet gleich noch
+einen Strich. Hinter dem Zahnrad: 3 × 3, 5 × 5 oder 7 × 7 Kästchen. Die Zahl der Kästchen ist
+immer ungerade, darum gibt es kein Unentschieden.
+
+- „Leicht“ übersieht Kästchen und verschenkt oft welche.
+- „Mittel“ nimmt jedes Kästchen und verschenkt keins, solange das geht.
+- „Schwer“ rechnet voraus und gibt auch einmal zwei Kästchen ab, um die nächste Kette zu bekommen.
+
 Kein Tracking, keine externen Dateien.
 
 ## Entwicklung
@@ -55,6 +66,7 @@ Statische Seiten ohne Build-Schritt.
 - `shared/next.js`: wer die nächste Runde beginnt
 - `letztes-stueck/logic.js`, `letztes-stueck/app.js`: Das letzte Stück
 - `l-spiel/logic.js`, `l-spiel/app.js`: L-Spiel
+- `kaesekaestchen/logic.js`, `kaesekaestchen/app.js`: Käsekästchen
 - Neues Spiel in die Übersicht: eine Karte in `index.html` ergänzen
 
 ## Gestaltung
